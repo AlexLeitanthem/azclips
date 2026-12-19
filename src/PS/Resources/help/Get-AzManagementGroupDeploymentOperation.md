@@ -61,9 +61,10 @@ Get-AzManagementGroupDeploymentOperation -ManagementGroupId mymg -DeploymentName
 ### Get specific operations by id
 
 Fetch two operations by id. Each id is retrieved individually and the results are returned as one array.
+Quote the operation IDs so PowerShell preserves leading zeros in numeric IDs.
 
 ```powershell
-Get-AzManagementGroupDeploymentOperation -ManagementGroupId mymg -DeploymentName scenario-deployment -OperationIds 38241FA9B6B8DAE1, 08584103205698517279
+Get-AzManagementGroupDeploymentOperation -ManagementGroupId mymg -DeploymentName scenario-deployment -OperationIds '38241FA9B6B8DAE1', '08584103205698517279'
 ```
 
 ### List the operations of a piped deployment
